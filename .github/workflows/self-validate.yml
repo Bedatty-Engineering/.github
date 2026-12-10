@@ -1,0 +1,31 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+  packages: read
+  pull-requests: write
+  security-events: write
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/validate.yml@tier-1
+    with:
+      is_pull_request: ${{ github.event_name == 'pull_request' }}
+      enable_auto_labeler: false
+      # GitHub default CodeQL setup owns scanning in these repositories.
+      enable_codeql: false
+    secrets:
+      repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
