@@ -11,6 +11,20 @@ This repository centralizes:
 - default issue and pull request templates;
 - community files reused across those repositories.
 
+## How these defaults are used
+
+The repository holds reusable community guidance and the organization's public profile. GitHub displays `profile/README.md` on the organization page and applies default community health files when a project does not provide its own.
+
+```mermaid
+flowchart LR
+  Maintainers["🧑‍💻 Maintainers"] --> Community["📚 Community files"]
+  Community --> Templates["📝 Issue and PR templates"]
+  Community --> Policies["🛡️ Contribution and safety policies"]
+  Profile["🌐 profile/README.md"] --> OrgPage["🏢 Organization profile"]
+  Templates --> Repos["📦 Repositories without local overrides"]
+  Policies --> Repos
+```
+
 ## License by repository type *(org-wide default)*
 
 Repositories in this organization are **not** all the same license. Pick the license from **what the repo is**—then add that project’s own `LICENSE` file. *(Heuristic only, not legal advice; details for maintainers in [`CONTRIBUTING.md`](CONTRIBUTING.md#license-defaults-heuristic-not-legal-advice).)*
