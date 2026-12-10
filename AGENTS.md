@@ -24,3 +24,8 @@ Keep the root README short and specific to this repository. Explain the purpose,
 - Check Markdown formatting and links changed by the PR.
 - Confirm organization profile content is in `profile/README.md`.
 - Confirm community and contribution references point to existing files.
+
+## README footer
+
+- End the repository README with the shared Bedatty Engineering footer from the organization README (this repository's `README.md`). Keep it identical across repositories.
+- Do not add a separate `Credits` section just to repeat Bedatty Engineering ownership or maintainer attribution. Keep license and copyright notices in their own section.
