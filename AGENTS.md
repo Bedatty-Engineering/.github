@@ -29,3 +29,9 @@ Keep the root README short and specific to this repository. Explain the purpose,
 
 - End the repository README with the shared Bedatty Engineering footer from the organization README (this repository's `README.md`). Keep it identical across repositories.
 - Do not add a separate `Credits` section just to repeat Bedatty Engineering ownership or maintainer attribution. Keep license and copyright notices in their own section.
+
+## Workflow naming
+
+- Put repository maintenance in `.github/workflows/routine.yml`, including labels, stale item handling, merged-branch cleanup, and manual backmerge when the repository uses backmerge lanes.
+- Keep this file as a thin caller of `modules-hub` at the repository tier.
+- Do not name consumer workflows `self-*`; that prefix is reserved for `modules-hub` internal entrypoints. Name other workflows after their purpose.
