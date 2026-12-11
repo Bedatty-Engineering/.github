@@ -29,3 +29,17 @@ jobs:
       enable_codeql: false
     secrets:
       repository_operator: ${{ secrets.REPOSITORY_OPERATOR }}
+
+  auto-approve:
+    name: "✅ Auto-approve eligible pull requests"
+    needs: validate
+    if: github.event_name == 'pull_request' && needs.validate.result == 'success'
+    permissions:
+      checks: read
+      contents: read
+      pull-requests: read
+    uses: Bedatty-Engineering/modules-hub/.github/workflows/auto-approve.yml@tier-1
+    with:
+      target_branch: main
+    secrets:
+      REPOSITORY_OPERATOR: ${{ secrets.REPOSITORY_OPERATOR }}
